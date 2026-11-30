@@ -1,0 +1,51 @@
+apiVersion: v1
+# Expose ZooKeeper to other pods, including the Kafka broker.
+kind: Service
+metadata:
+  name: zookeeper-service
+spec:
+  selector:
+    app: zookeeper
+  ports:
+    - protocol: TCP
+      port: 2181
+      targetPort: 2181
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zookeeper-deployment
+  labels:
+    app: zookeeper
+spec:
+  # Run a single ZooKeeper instance.
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zookeeper
+  template:
+    metadata:
+      labels:
+        app: zookeeper
+    spec:
+      containers:
+        - name: zookeeper
+          image: confluentinc/cp-zookeeper:7.3.3
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 2181
+          env:
+            # Kafka connects to ZooKeeper on this client port.
+            - name: ZOOKEEPER_CLIENT_PORT
+              value: "2181"
+            # Set the base timing interval to 2 seconds and the follower sync limit to 2 ticks.
+            - name: ZOOKEEPER_TICK_TIME
+              value: "2000"
+            - name: ZOOKEEPER_SYNC_LIMIT
+              value: "2"
+          resources:
+            # Cap the container's memory and CPU usage.
+            limits:
+              memory: "1000Mi"
+              cpu: "1000m"

@@ -1,0 +1,16 @@
+neo4j:
+  name: neo4j-standalone
+  # Initial password for the default neo4j user.
+  password: "processingpipeline"
+
+volumes:
+  data:
+    # Provision the volume using the cluster's default StorageClass.
+    mode: defaultStorageClass
+
+# Enable the Graph Data Science plugin.
+env:
+  NEO4J_PLUGINS: '["graph-data-science"]'
+
+config:
+  dbms.security.procedures.unrestricted: "gds.*"
