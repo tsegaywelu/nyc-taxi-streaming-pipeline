@@ -30,3 +30,9 @@ env/
 *.tmp
 *.log
 
+.python-env/
+darwin-arm64/
+helm-darwin-arm64.tar.gz
+miniforge-installer.sh
+minikube-darwin-arm64
+yellow_tripdata_2022-03.parquet
