@@ -1,4 +1,4 @@
-# NYC Taxi Streaming Pipeline
+# NYC Taxi Streaming Pipel
 
 A local data engineering project that streams NYC yellow taxi trips through Apache Kafka into a Neo4j graph database. Kubernetes runs the infrastructure, while a Python producer filters historical trip records and publishes them as JSON events.
 
